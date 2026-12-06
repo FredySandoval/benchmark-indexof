@@ -4,6 +4,7 @@
   "description": "Benchmarks for the same task on different languages",
   "main": "index.js",
   "scripts": {
+    "test": "python3 scripts/check_streaming.py",
     "check": "bash ./check_dependencies.sh",
     "create": "bash ./sample_file/createfile.sh",
     "build": "bash ./c/build.sh && bash ./rust/indexof/src/build.sh && bash ./go/build.sh",

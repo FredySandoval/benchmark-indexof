@@ -39,7 +39,13 @@ static int mem_bench(FILE *file)
     const char *p = NULL;
     double start = now_sec();
     for (int i = 0; i < MEM_RUNS; i++)
+    {
+        /* Treat the input as possibly changed and consume every result,
+         * without adding a memory copy or a hardware fence. */
+        __asm__ volatile("" ::: "memory");
         p = memmem(data, size, NEEDLE, NEEDLE_LEN);
+        __asm__ volatile("" : : "r"(p));
+    }
     double avg = (now_sec() - start) / MEM_RUNS;
 
     long index = p ? (long)(p - data) : -1;

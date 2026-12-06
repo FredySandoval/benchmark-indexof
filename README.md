@@ -39,6 +39,7 @@ Requires: `node`, `deno` (2.x), `go`, `rustc`/`cargo`, `gcc`, `python3`, `hyperf
 npm run create    # generate sample_file/file.bin (FILE_SIZE=10G to make it bigger)
 npm run check     # verify toolchains are installed
 npm run build     # build the C, Rust and Go binaries
+npm test          # check streaming first-match offsets before timing
 npm run start     # end-to-end streaming benchmark (hyperfine)
 npm run mem       # in-memory search benchmark (isolates search cost)
 npm run startup   # runtime startup baseline (node/deno/python no-op)
@@ -48,40 +49,46 @@ npm run plot-all  # plot results across Node versions (requires fnm)
 
 Set `TIMES=N` to change the number of hyperfine runs (default 50).
 
-## Results (July, 2026)
+## Results
 
-Measured 2026-07-06 on AMD Ryzen 9 5950X, Arch Linux, 1GB file, 50 runs, warm page cache.
-Faster is better — **top = better, lower = worse**.
+Streaming measurements refreshed 2026-12-06 on an AMD Ryzen 9 5950X: 1 GiB random payload plus trailer, warm page cache, 3 warmups and 50 measured runs per implementation. The bars show mean times; the [moving-average plot](results/plot-2026.png) shows how timings varied across runs (16-run window). Lower time is better. [Raw hyperfine timings](results/streaming-2026-12-06.json).
 
-### End-to-end streaming (mean time, hyperfine)
+### End-to-end streaming (mean whole-process time, hyperfine)
 
+These times include startup, reads, and per-chunk copying and allocation; they do not rank the search primitives alone.
+
+```math
+\begin{array}{lrl}
+\text{Implementation} & \text{Mean (s)} & \\ \hline
+\text{Rust 1.97.1 (memmem)} & 0.077 & \rule{0.77em}{0.55em} \\
+\text{C (GCC 16.2.1, -O2)} & 0.142 & \rule{1.42em}{0.55em} \\
+\text{Python 3.14.10} & 0.349 & \rule{3.49em}{0.55em} \\
+\text{Go 1.27.4} & 0.392 & \rule{3.92em}{0.55em} \\
+\text{Node 26.5.0} & 0.700 & \rule{7.00em}{0.55em} \\
+\text{streamsearch (Node 26.5.0)} & 0.712 & \rule{7.12em}{0.55em} \\
+\text{Rust 1.97.1 (naive)} & 0.728 & \rule{7.28em}{0.55em} \\
+\text{Deno 2.9.8} & 1.070 & \rule{10.70em}{0.55em}
+\end{array}
 ```
-rustc 1.96 (memmem)      ▏███ 0.083 s        ← fastest
-c gcc 16.1 (-O2)         ▏█████ 0.145 s
-python 3.14.5            ▏███████████ 0.339 s
-go 1.26.4                ▏██████████████ 0.409 s
-rustc 1.96 (naive 2022)  ▏██████████████████████ 0.659 s
-streamsearch (node 26)   ▏█████████████████████████ 0.740 s
-node 26.1.0              ▏█████████████████████████ 0.762 s
-deno 2.7.14              ▏██████████████████████████████████████ 1.137 s   ← slowest
+
+The naive-Rust bar is the key exhibit: the same language with hand-rolled search is **about 9.5× slower** than idiomatic Rust (`memchr::memmem`) —  "Rust is slow..." conclusion was the algorithm, not the language.
+
+### Historical in-memory search throughput (July 2026, 256MiB, search cost only)
+
+Higher throughput is better.
+
+```math
+\begin{array}{lrl}
+\text{Implementation} & \text{GiB/s} & \\ \hline
+\text{Rust (memchr::memmem)} & 21.4 & \rule{10.70em}{0.55em} \\
+\text{Go (bytes.Index)} & 10.6 & \rule{5.30em}{0.55em} \\
+\text{Python (bytes.find)} & 4.4 & \rule{2.20em}{0.55em} \\
+\text{Node (Buffer.indexOf)} & 3.9 & \rule{1.95em}{0.55em} \\
+\text{Deno (@std/bytes, JS)} & 0.73 & \rule{0.365em}{0.55em}
+\end{array}
 ```
 
-<p align="center">
-<img src="results/plot-2026.png" alt="2026 benchmark results: per-run times, all languages" width="900">
-</p>
-
-The naive-Rust bar is the key exhibit: the same language with hand-rolled search is **8× slower** than idiomatic Rust (`memchr::memmem`) —  "Rust is slow..." conclusion was the algorithm, not the language.
-
-### In-memory search throughput (256MiB, search cost only)
-
-```
-c (glibc memmem)         ▏████████████████████████████████████████ 108.8 GiB/s
-rust (memchr::memmem)    ▏████████ 21.4 GiB/s
-go (bytes.Index)         ▏████ 10.6 GiB/s
-python (bytes.find)      ▏██ 4.4 GiB/s
-node (Buffer.indexOf)    ▏█ 3.9 GiB/s
-deno (@std/bytes, JS)    ▏▏0.73 GiB/s
-```
+The historical C throughput was withdrawn: GCC can collapse the original ten identical searches into one. Rerun the corrected benchmark before comparing C throughput.
 
 Runtime startup baseline (no-op process): node 17ms, python 21ms, deno 33ms.
 

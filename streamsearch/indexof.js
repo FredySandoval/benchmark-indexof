@@ -16,13 +16,16 @@ let ind = 0;
 let chunks = 0;
 const needle = Buffer.from('--boundary--');
 const ss = new StreamSearch(needle, (isMatch, data, start, end) => {
-    ind += end;
+    ind += end - start;
     if (isMatch) {
         console.log('Number of chunks:', chunks);
         console.log('Found index at:', ind);
         reader.destroy();
     }
 });
+
+// Destroying the reader alone does not stop the current push().
+ss.maxMatches = 1;
 
 reader.on('data', (chunk) => {
     chunks++;
