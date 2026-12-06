@@ -57,19 +57,9 @@ Streaming measurements refreshed 2026-12-06 on an AMD Ryzen 9 5950X: 1 GiB rando
 
 These times include startup, reads, and per-chunk copying and allocation; they do not rank the search primitives alone.
 
-```math
-\begin{array}{lrl}
-\text{Implementation} & \text{Mean (s)} & \\ \hline
-\text{Rust 1.97.1 (memmem)} & 0.077 & \rule{0.77em}{0.55em} \\
-\text{C (GCC 16.2.1, -O2)} & 0.142 & \rule{1.42em}{0.55em} \\
-\text{Python 3.14.10} & 0.349 & \rule{3.49em}{0.55em} \\
-\text{Go 1.27.4} & 0.392 & \rule{3.92em}{0.55em} \\
-\text{Node 26.5.0} & 0.700 & \rule{7.00em}{0.55em} \\
-\text{streamsearch (Node 26.5.0)} & 0.712 & \rule{7.12em}{0.55em} \\
-\text{Rust 1.97.1 (naive)} & 0.728 & \rule{7.28em}{0.55em} \\
-\text{Deno 2.9.8} & 1.070 & \rule{10.70em}{0.55em}
-\end{array}
-```
+![Mean streaming time: Rust memmem was fastest at 0.077 s; Deno took 1.070 s.](results/streaming-means.svg)
+
+![Streaming times across 50 runs, shown as 16-run moving averages.](results/plot-2026.png)
 
 The naive-Rust bar is the key exhibit: the same language with hand-rolled search is **about 9.5× slower** than idiomatic Rust (`memchr::memmem`) —  "Rust is slow..." conclusion was the algorithm, not the language.
 
@@ -77,16 +67,7 @@ The naive-Rust bar is the key exhibit: the same language with hand-rolled search
 
 Higher throughput is better.
 
-```math
-\begin{array}{lrl}
-\text{Implementation} & \text{GiB/s} & \\ \hline
-\text{Rust (memchr::memmem)} & 21.4 & \rule{10.70em}{0.55em} \\
-\text{Go (bytes.Index)} & 10.6 & \rule{5.30em}{0.55em} \\
-\text{Python (bytes.find)} & 4.4 & \rule{2.20em}{0.55em} \\
-\text{Node (Buffer.indexOf)} & 3.9 & \rule{1.95em}{0.55em} \\
-\text{Deno (@std/bytes, JS)} & 0.73 & \rule{0.365em}{0.55em}
-\end{array}
-```
+![Historical throughput in GiB/s: Rust 21.4, Go 10.6, Python 4.4, Node 3.9, Deno 0.73.](results/memory-throughput.svg)
 
 The historical C throughput was withdrawn: GCC can collapse the original ten identical searches into one. Rerun the corrected benchmark before comparing C throughput.
 

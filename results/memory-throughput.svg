@@ -1,0 +1,21 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 760 240" role="img">
+<title>In-memory throughput · longer is faster</title>
+<rect width="100%" height="100%" fill="white"/>
+<g font-family="sans-serif" fill="#172b40" font-size="16">
+<text x="18" y="32" font-weight="bold">In-memory throughput · longer is faster</text>
+<text x="18" y="70">Rust (memchr::memmem)</text>
+<rect x="240" y="54" width="385.00" height="20" fill="#2874a6"/>
+<text x="634.00" y="70">21.4 GiB/s</text>
+<text x="18" y="104">Go (bytes.Index)</text>
+<rect x="240" y="88" width="190.70" height="20" fill="#2874a6"/>
+<text x="439.70" y="104">10.6 GiB/s</text>
+<text x="18" y="138">Python (bytes.find)</text>
+<rect x="240" y="122" width="79.16" height="20" fill="#2874a6"/>
+<text x="328.16" y="138">4.4 GiB/s</text>
+<text x="18" y="172">Node (Buffer.indexOf)</text>
+<rect x="240" y="156" width="70.16" height="20" fill="#2874a6"/>
+<text x="319.16" y="172">3.9 GiB/s</text>
+<text x="18" y="206">Deno (@std/bytes, JS)</text>
+<rect x="240" y="190" width="13.13" height="20" fill="#2874a6"/>
+<text x="262.13" y="206">0.73 GiB/s</text>
+</g></svg>
