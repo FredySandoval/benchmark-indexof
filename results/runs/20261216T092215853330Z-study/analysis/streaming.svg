@@ -1,0 +1,50 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 760 410" width="760" height="410" font-family="DejaVu Sans, sans-serif">
+<title>Time to search a 1 GiB file</title><rect width="100%" height="100%" fill="white"/>
+<text x="4" y="23" text-anchor="start" fill="#172637" font-weight="700" font-size="20">Time to search a 1 GiB file</text>
+<text x="752" y="23" text-anchor="end" fill="#172637" font-weight="400" font-size="16">Shorter is faster</text>
+<text x="4" y="57" text-anchor="start" fill="#172637" font-weight="700" font-size="16">Program</text>
+<text x="541" y="57" text-anchor="end" fill="#172637" font-weight="700" font-size="16">Time (ms)</text>
+<text x="752" y="57" text-anchor="end" fill="#172637" font-weight="700" font-size="16">95% interval</text>
+<rect x="0" y="69" width="760" height="36" fill="#f1f4f6"/>
+<rect x="190" y="79" width="5.646410754" height="16" fill="#16606c"/>
+<text x="4" y="92" text-anchor="start" fill="#172637" font-weight="400" font-size="16">Rust Finder</text>
+<text x="541" y="92" text-anchor="end" fill="#172637" font-weight="700" font-size="16">70.03</text>
+<text x="752" y="92" text-anchor="end" fill="#172637" font-weight="400" font-size="16">69.51 – 70.69</text>
+<rect x="190" y="115" width="10.764960796500002" height="16" fill="#16606c"/>
+<text x="4" y="128" text-anchor="start" fill="#172637" font-weight="400" font-size="16">C memmem</text>
+<text x="541" y="128" text-anchor="end" fill="#172637" font-weight="700" font-size="16">133.52</text>
+<text x="752" y="128" text-anchor="end" fill="#172637" font-weight="400" font-size="16">131.44 – 135.30</text>
+<rect x="0" y="141" width="760" height="36" fill="#f1f4f6"/>
+<rect x="190" y="151" width="27.6031389170625" height="16" fill="#16606c"/>
+<text x="4" y="164" text-anchor="start" fill="#172637" font-weight="400" font-size="16">Python</text>
+<text x="541" y="164" text-anchor="end" fill="#172637" font-weight="700" font-size="16">342.36</text>
+<text x="752" y="164" text-anchor="end" fill="#172637" font-weight="400" font-size="16">332.93 – 349.04</text>
+<rect x="190" y="187" width="32.310626396062496" height="16" fill="#16606c"/>
+<text x="4" y="200" text-anchor="start" fill="#172637" font-weight="400" font-size="16">Go</text>
+<text x="541" y="200" text-anchor="end" fill="#172637" font-weight="700" font-size="16">400.75</text>
+<text x="752" y="200" text-anchor="end" fill="#172637" font-weight="400" font-size="16">375.70 – 425.24</text>
+<rect x="0" y="213" width="760" height="36" fill="#f1f4f6"/>
+<rect x="190" y="223" width="55.03899425418751" height="16" fill="#16606c"/>
+<text x="4" y="236" text-anchor="start" fill="#172637" font-weight="400" font-size="16">Node Buffer</text>
+<text x="541" y="236" text-anchor="end" fill="#172637" font-weight="700" font-size="16">682.65</text>
+<text x="752" y="236" text-anchor="end" fill="#172637" font-weight="400" font-size="16">674.64 – 690.72</text>
+<rect x="190" y="259" width="58.90241757618751" height="16" fill="#16606c"/>
+<text x="4" y="272" text-anchor="start" fill="#172637" font-weight="400" font-size="16">Node streamsearch</text>
+<text x="541" y="272" text-anchor="end" fill="#172637" font-weight="700" font-size="16">730.57</text>
+<text x="752" y="272" text-anchor="end" fill="#172637" font-weight="400" font-size="16">713.24 – 746.40</text>
+<rect x="0" y="285" width="760" height="36" fill="#f1f4f6"/>
+<rect x="190" y="295" width="96.6890808223125" height="16" fill="#16606c"/>
+<text x="4" y="308" text-anchor="start" fill="#172637" font-weight="400" font-size="16">Deno</text>
+<text x="541" y="308" text-anchor="end" fill="#172637" font-weight="700" font-size="16">1,199.24</text>
+<text x="752" y="308" text-anchor="end" fill="#172637" font-weight="400" font-size="16">1,186.81 – 1,210.09</text>
+<rect x="190" y="331" width="238.067761966875" height="16" fill="#16606c"/>
+<text x="4" y="344" text-anchor="start" fill="#172637" font-weight="400" font-size="16">Rust simple scan</text>
+<text x="541" y="344" text-anchor="end" fill="#172637" font-weight="700" font-size="16">2,952.78</text>
+<text x="752" y="344" text-anchor="end" fill="#172637" font-weight="400" font-size="16">2,906.15 – 3,000.74</text>
+<rect x="0" y="357" width="760" height="36" fill="#f1f4f6"/>
+<rect x="190" y="367" width="249.17312502056248" height="16" fill="#16606c"/>
+<text x="4" y="380" text-anchor="start" fill="#172637" font-weight="400" font-size="16">C simple scan</text>
+<text x="541" y="380" text-anchor="end" fill="#172637" font-weight="700" font-size="16">3,090.52</text>
+<text x="752" y="380" text-anchor="end" fill="#172637" font-weight="400" font-size="16">3,010.83 – 3,162.71</text>
+<path d="M190 69 V393 M0 68 H760 M0 394 H760" stroke="#768895"/>
+</svg>

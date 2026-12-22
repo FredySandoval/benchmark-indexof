@@ -1,0 +1,407 @@
+{
+  "start": "2026-12-16T09:22:15.853491+00:00",
+  "revision": "cf4d7be03ebf1b234958f497422dba4b75d63c88",
+  "dirty": true,
+  "sha256": {
+    "scripts/measure.py": "1d08b69cc2cbb1a4d7c851e57ef272c113984405b12f752b6deda75e68f889c0",
+    "scripts/check_streaming.py": "a843edfc435077a9814aa58c62083a37997a5f4a1070ef23e4fc38b6435f5715",
+    "scripts/workloads.py": "6898a01d4b18c0be72f1780d071887c23715684536e3c96e7e238c6466aaf16c",
+    "results/workloads.json": "9252f4f53f5e03b734dff394a57287014b95d52a57c116c6c8c64da055cca66f",
+    "rust/indexof/Cargo.lock": "e9a5b0d2fea3484eb2c758813cae0a00de05eb6abfe14b752bef07c277ffc849",
+    "rust/indexof/Cargo.toml": "4f6a5f11dde104efe9017fddc3a5d87da0faa498473257492b3bbdd10a8bc037",
+    "deno.lock": "db6afc4ae0de546b6a94ff680b80192b328c466496e28a5f71a629a331898056",
+    "streamsearch/sbmh.js": "b12da7985e18a80eb7467696fa496a9f38a3be4de0eabbdaeebbca57d48d698d",
+    "c/indexof.c": "6f1322084a4588209426315b8760fb2b2477511909ef87593ca60c03d2120b4a",
+    "go/indexof.go": "e4984187637f718c9442c2bbd45c29331579ee532c855be1951af915a42894d9",
+    "rust/indexof/src/main.rs": "3b594d849faf0b511baa00a2a2cceeff4c340f31fefec35b0ad9afe1080a3b97",
+    "rust/indexof/src/lib.rs": "dd428ffb0d446f7a3262df7a60dbc8807039eb3749a451971ceb76e529218adf",
+    "rust/indexof/src/bin/indexof_naive.rs": "9ac0ecee0ce8f014517c427121192e1361e307e669797e8a8e4c0a5af0957a16",
+    "c/build.sh": "575e06438021092aee2d9438a1b82124e1bc32ea4903fea96a8e62622a37bf46",
+    "go/build.sh": "9be7d4461aa8665244f56a1361a5ea91ee2d74f844314ee3ed73ba91d1279171",
+    "rust/indexof/src/build.sh": "db56c5e4c6101d3177bbb1f102eef4baba6d1fe497702f2d7800d20ec921d0d4",
+    "./c/indexof": "ac9389fe59b8fb45f7220cf47b3cffa1958f8ca71a23e284a5cc4f1fe8a4f95d",
+    "./c/indexof_naive": "1de1b67cd686412def4c0392f12fb5673ee88db1d57d646bb34b7daf615eea3f",
+    "./go/indexof": "dec77aeb6eeaac0dc1ab67bd2b92818ee69dab237f36ba6c535d2f908660e23b",
+    "./rust/indexof/src/indexof": "be13711bef972f84e58921ecc38035177abc423647ff2a9298eb9863a2182796",
+    "./rust/indexof/src/indexof_naive": "36de8fd607d885dbc58b64d22dbeca9f4c640247098a120ea8fb50957dc709eb",
+    "python/indexof.py": "c93d60e5d5f7e2b9fff410c161eda5c5b823d47db3c713d9c730aaf679b8c045",
+    "nodejs/indexof.js": "93162151539ff20ab2b3df2102189634641218d41d6f6f1cd17a55c86000e12f",
+    "streamsearch/indexof.js": "e77f65cbb0141561d3a4e69619fcbefbb1f0c87432fe85a636a1cca263003c3f",
+    "deno/indexof.ts": "50c789e566212928fcf48ae6a0d83683200b2bc7e953a0f0cb733b2b528cd637"
+  },
+  "os": "CachyOS",
+  "kernel": "7.3.6-3-cachyos",
+  "cpu": "AMD Ryzen 9 5950X 16-Core Processor",
+  "affinity": [
+    0,
+    1,
+    2,
+    3,
+    4,
+    5,
+    6,
+    7,
+    8,
+    9,
+    10,
+    11,
+    12,
+    13,
+    14,
+    15,
+    16,
+    17,
+    18,
+    19,
+    20,
+    21,
+    22,
+    23,
+    24,
+    25,
+    26,
+    27,
+    28,
+    29,
+    30,
+    31
+  ],
+  "ram": "MemTotal:       16233348 kB",
+  "power": {
+    "scaling_governor": "powersave",
+    "scaling_driver": "amd-pstate-epp",
+    "energy_performance_preference": "balance_performance",
+    "scaling_min_freq": "1746460",
+    "scaling_max_freq": "5086181",
+    "boost": "1"
+  },
+  "versions": {
+    "gcc -dumpfullversion": "16.2.1",
+    "rustc -Vv": "rustc 1.97.1 (8bab26f4f 2026-07-14)\nbinary: rustc\ncommit-hash: 8bab26f4f68e0e26f0bb7960be334d5b520ea452\ncommit-date: 2026-07-14\nhost: x86_64-unknown-linux-gnu\nrelease: 1.97.1\nLLVM version: 22.1.6",
+    "cargo -V": "cargo 1.97.1 (c980f4866 2026-06-30)",
+    "go version": "go version go1.27.4-X:nodwarf5 linux/amd64",
+    "node -v": "v26.5.0",
+    "deno --version": "deno 2.9.8 (stable, release, x86_64-unknown-linux-gnu)\nv8 15.0.245.2-rusty\ntypescript 6.0.3",
+    "python3 -V": "Python 3.14.10",
+    "getconf GNU_LIBC_VERSION": "glibc 2.44"
+  },
+  "flags": [
+    "gcc -O2 with and without -DNAIVE_SEARCH",
+    "cargo build --release (lto=true)",
+    "go build -ldflags \"-s -w\""
+  ],
+  "dependencies": {
+    "deno": {
+      "jsr:@std/bytes@1": "1.0.6"
+    },
+    "rust": "indexof v0.2.0 (/home/fredy/Documents/MyProjects/benchmark-indexof/rust/indexof)\n\u2514\u2500\u2500 memchr v2.8.2"
+  },
+  "clock": "perf_counter_ns around subprocess.run, no shell",
+  "cache": "read entire file before each block, serial processes",
+  "commands": {
+    "stream": {
+      "c": [
+        "./c/indexof"
+      ],
+      "c-naive": [
+        "./c/indexof_naive"
+      ],
+      "go": [
+        "./go/indexof"
+      ],
+      "rust": [
+        "./rust/indexof/src/indexof"
+      ],
+      "rust-naive": [
+        "./rust/indexof/src/indexof_naive"
+      ],
+      "python": [
+        "python3",
+        "python/indexof.py"
+      ],
+      "node": [
+        "node",
+        "nodejs/indexof.js"
+      ],
+      "streamsearch": [
+        "node",
+        "streamsearch/indexof.js"
+      ],
+      "deno": [
+        "deno",
+        "run",
+        "--allow-read",
+        "--allow-env=BENCH_NEEDLE,BENCH_CHUNK",
+        "deno/indexof.ts"
+      ]
+    },
+    "memory": {
+      "c": [
+        "./c/indexof",
+        "--mem"
+      ],
+      "c-naive": [
+        "./c/indexof_naive",
+        "--mem"
+      ],
+      "go": [
+        "./go/indexof",
+        "--mem"
+      ],
+      "rust": [
+        "./rust/indexof/src/indexof",
+        "--mem"
+      ],
+      "rust-naive": [
+        "./rust/indexof/src/indexof_naive",
+        "--mem"
+      ],
+      "python": [
+        "python3",
+        "python/indexof.py",
+        "--mem"
+      ],
+      "node": [
+        "node",
+        "nodejs/indexof.js",
+        "--mem"
+      ],
+      "deno": [
+        "deno",
+        "run",
+        "--allow-read",
+        "--allow-env=BENCH_NEEDLE,BENCH_CHUNK",
+        "deno/indexof.ts",
+        "--mem"
+      ]
+    },
+    "startup": {
+      "python": [
+        "python3",
+        "-c",
+        ""
+      ],
+      "node": [
+        "node",
+        "-e",
+        ""
+      ],
+      "deno": [
+        "deno",
+        "eval",
+        ""
+      ]
+    }
+  },
+  "seed": 3102026,
+  "pilot": false,
+  "fixtures": {
+    "baseline": {
+      "payload": 1073741824,
+      "chunk": 65536,
+      "pattern": "--boundary--",
+      "content": "random",
+      "position": "end",
+      "seed": 20261216,
+      "bytes": 1073741848,
+      "first": 1073741824,
+      "sha256": "e31e5b308c3df4d72083bace7b72954eae254a808246d02a2a27c9fae3838785"
+    },
+    "size16": {
+      "payload": 16777216,
+      "chunk": 65536,
+      "pattern": "--boundary--",
+      "content": "random",
+      "position": "end",
+      "seed": 20261216,
+      "bytes": 16777240,
+      "first": 16777216,
+      "sha256": "d978dea7fe0f44704d551edcbcc2abd903ed0c65cfcd17d7142636e7059c1de1"
+    },
+    "size256": {
+      "payload": 268435456,
+      "chunk": 65536,
+      "pattern": "--boundary--",
+      "content": "random",
+      "position": "end",
+      "seed": 20261216,
+      "bytes": 268435480,
+      "first": 268435456,
+      "sha256": "8890fd4b643611f78a094ae95b72dc8ac525517514b330c8836ff96f103c704e"
+    },
+    "chunk4k": {
+      "payload": 1073741824,
+      "chunk": 4096,
+      "pattern": "--boundary--",
+      "content": "random",
+      "position": "end",
+      "seed": 20261216,
+      "bytes": 1073741848,
+      "first": 1073741824,
+      "sha256": "e31e5b308c3df4d72083bace7b72954eae254a808246d02a2a27c9fae3838785"
+    },
+    "chunk1m": {
+      "payload": 1073741824,
+      "chunk": 1048576,
+      "pattern": "--boundary--",
+      "content": "random",
+      "position": "end",
+      "seed": 20261216,
+      "bytes": 1073741848,
+      "first": 1073741824,
+      "sha256": "e31e5b308c3df4d72083bace7b72954eae254a808246d02a2a27c9fae3838785"
+    },
+    "pattern4": {
+      "payload": 1073741824,
+      "chunk": 65536,
+      "pattern": "ABCD",
+      "content": "random",
+      "position": "end",
+      "seed": 20261216,
+      "bytes": 1073741840,
+      "first": 1073741824,
+      "sha256": "574417c3282621d8514510f00cc961a3c07b9e4618f8b4d6beddf33389eb2b68"
+    },
+    "pattern64": {
+      "payload": 1073741824,
+      "chunk": 65536,
+      "pattern": "0123456789abcdef0123456789abcdef0123456789abcdef0123456789abcdef",
+      "content": "random",
+      "position": "end",
+      "seed": 20261216,
+      "bytes": 1073741900,
+      "first": 1073741824,
+      "sha256": "71cc142023fa3643202bb42755a14e28a546c24f54a6cd300ff62abd38e02937"
+    },
+    "partial": {
+      "payload": 1073741824,
+      "chunk": 65536,
+      "pattern": "--boundary--",
+      "content": "partial",
+      "position": "end",
+      "seed": 20261216,
+      "bytes": 1073741848,
+      "first": 1073741824,
+      "sha256": "22372ab57642458fd87f3bd3bb3ddd65a900b354f241153de3ebe38a20ccc544"
+    },
+    "start": {
+      "payload": 1073741824,
+      "chunk": 65536,
+      "pattern": "--boundary--",
+      "content": "random",
+      "position": "start",
+      "seed": 20261216,
+      "bytes": 1073741848,
+      "first": 0,
+      "sha256": "6676e6d6e80ba123921c6ac2819f6e0a7f03544c2ff7e0664e653c74c8fa57d4"
+    },
+    "middle": {
+      "payload": 1073741824,
+      "chunk": 65536,
+      "pattern": "--boundary--",
+      "content": "random",
+      "position": "middle",
+      "seed": 20261216,
+      "bytes": 1073741848,
+      "first": 536870912,
+      "sha256": "7c45ada477a070db2f02a8d5abaa9c20745083f4c663516e05c0f49ff0b2566d"
+    },
+    "absent": {
+      "payload": 1073741824,
+      "chunk": 65536,
+      "pattern": "--boundary--",
+      "content": "random",
+      "position": "absent",
+      "seed": 20261216,
+      "bytes": 1073741848,
+      "first": -1,
+      "sha256": "913720f8aea32646eb2c25e3185fb3e3c82fd139747cd991b5c3d347f698e925"
+    },
+    "split": {
+      "payload": 1073741824,
+      "chunk": 65536,
+      "pattern": "--boundary--",
+      "content": "random",
+      "position": "split",
+      "seed": 20261216,
+      "bytes": 1073741848,
+      "first": 536870906,
+      "sha256": "deb455e50ee08522d3b4272b5e921bf711d6ecd691ae450733d4a8dc63be5829"
+    },
+    "paired256": {
+      "payload": 268435456,
+      "chunk": 65536,
+      "pattern": "--boundary--",
+      "content": "random",
+      "position": "absent",
+      "seed": 20261216,
+      "bytes": 268435456,
+      "first": -1,
+      "sha256": "137f39e6f8acf0f346dd4ea739b22930678bcbae04404f51659c8f0d83a273db"
+    }
+  },
+  "blocks": {
+    "baseline": [
+      1,
+      10
+    ],
+    "size16": [
+      1,
+      5
+    ],
+    "size256": [
+      1,
+      5
+    ],
+    "chunk4k": [
+      1,
+      5
+    ],
+    "chunk1m": [
+      1,
+      5
+    ],
+    "pattern4": [
+      1,
+      5
+    ],
+    "pattern64": [
+      1,
+      5
+    ],
+    "partial": [
+      1,
+      5
+    ],
+    "start": [
+      1,
+      5
+    ],
+    "middle": [
+      1,
+      5
+    ],
+    "absent": [
+      1,
+      5
+    ],
+    "split": [
+      1,
+      5
+    ],
+    "paired256": [
+      1,
+      6
+    ],
+    "startup": [
+      3,
+      20
+    ]
+  },
+  "rules": "Negative blocks are warmups. Keep all valid samples. Abort on failure.",
+  "block_fields": [
+    "warmups",
+    "measured"
+  ],
+  "end": "2026-12-16T09:35:24.151356+00:00"
+}

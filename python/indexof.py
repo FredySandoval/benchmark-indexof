@@ -11,8 +11,10 @@ import os
 import sys
 import time
 
-NEEDLE = b"--boundary--"
-CHUNK = 65536
+NEEDLE = os.getenv("BENCH_NEEDLE", "--boundary--").encode()
+CHUNK = int(os.getenv("BENCH_CHUNK", "65536"))
+if not NEEDLE or not 1 <= CHUNK <= 16777216:
+    raise ValueError("Invalid benchmark parameters")
 MEM_BYTES = 256 * 1024 * 1024
 MEM_RUNS = 10
 
@@ -25,11 +27,13 @@ def mem_bench(path):
         data = f.read(size)
 
     found = -1
-    start = time.perf_counter()
+    elapsed = 0
     for _ in range(MEM_RUNS):
+        start = time.perf_counter_ns()
         found = data.find(NEEDLE)
-    elapsed = time.perf_counter() - start
-
+        ns = time.perf_counter_ns() - start
+        elapsed += ns / 1e9
+        print(f"sample_ns={ns} index={found}")
     avg = elapsed / MEM_RUNS
     gibs = size / avg / 1024**3
     print(f"mem-search bytes={size} runs={MEM_RUNS} avg_ms={avg * 1000:.2f} "

@@ -2,14 +2,16 @@
 // Handles needles that straddle chunk boundaries by carrying over the
 // last (needle.length - 1) bytes of each chunk.
 //
-// Usage: deno run --allow-read indexof.ts [--mem] [file]
+// Usage: deno run --allow-read --allow-env=BENCH_NEEDLE,BENCH_CHUNK indexof.ts [--mem] [file]
 //   --mem: load the first 256MiB into memory and time the search alone
 //          (isolates the search cost from I/O and process startup).
 
 import { indexOfNeedle } from "jsr:@std/bytes@1/index-of-needle";
 
-const NEEDLE = new TextEncoder().encode("--boundary--");
-const CHUNK = 65536;
+const NEEDLE = new TextEncoder().encode(Deno.env.get("BENCH_NEEDLE") ?? "--boundary--");
+const CHUNK = Number(Deno.env.get("BENCH_CHUNK") ?? 65536);
+if (!NEEDLE.length || !Number.isInteger(CHUNK) || CHUNK < 1 || CHUNK > 16777216)
+  throw new Error("Invalid benchmark parameters");
 const MEM_BYTES = 256 * 1024 * 1024;
 const MEM_RUNS = 10;
 
@@ -31,10 +33,16 @@ async function memBench() {
   }
 
   let found = -1;
-  const start = performance.now();
-  for (let i = 0; i < MEM_RUNS; i++) found = indexOfNeedle(data, NEEDLE);
-  const avg = (performance.now() - start) / 1000 / MEM_RUNS;
-
+  if (read !== size) throw new Error("Short read");
+  let elapsed = 0;
+  for (let i = 0; i < MEM_RUNS; i++) {
+    const start = performance.now();
+    found = indexOfNeedle(data, NEEDLE);
+    const ns = Math.round((performance.now() - start) * 1e6);
+    elapsed += ns / 1e9;
+    console.log(`sample_ns=${ns} index=${found}`);
+  }
+  const avg = elapsed / MEM_RUNS;
   const gibs = size / avg / 1024 ** 3;
   console.log(
     `mem-search bytes=${size} runs=${MEM_RUNS} avg_ms=${

@@ -13,15 +13,16 @@ import (
 	"fmt"
 	"io"
 	"os"
+	"strconv"
 	"time"
 )
 
 const (
-	chunkSize = 65536
-	memBytes  = 256 * 1024 * 1024
-	memRuns   = 10
+	memBytes = 256 * 1024 * 1024
+	memRuns  = 10
 )
 
+var chunkSize = 65536
 var needle = []byte("--boundary--")
 
 func memBench(path string) error {
@@ -45,12 +46,14 @@ func memBench(path string) error {
 	}
 
 	found := -1
-	start := time.Now()
+	var elapsed float64
 	for i := 0; i < memRuns; i++ {
+		start := time.Now()
 		found = bytes.Index(data, needle)
+		duration := time.Since(start)
+		elapsed += duration.Seconds()
+		fmt.Printf("sample_ns=%d index=%d\n", duration.Nanoseconds(), found)
 	}
-	elapsed := time.Since(start).Seconds()
-
 	avg := elapsed / memRuns
 	gibs := float64(size) / avg / (1 << 30)
 	fmt.Printf("mem-search bytes=%d runs=%d avg_ms=%.2f throughput_gib_s=%.2f index=%d\n",
@@ -67,8 +70,8 @@ func streamBench(path string) error {
 
 	overlap := len(needle) - 1
 	buf := make([]byte, overlap+chunkSize)
-	tail := 0     // carried-over bytes at the start of buf
-	offset := 0   // global index of buf[0]
+	tail := 0   // carried-over bytes at the start of buf
+	offset := 0 // global index of buf[0]
 	chunks := 0
 	for {
 		n, err := f.Read(buf[tail : tail+chunkSize])
@@ -98,6 +101,19 @@ func streamBench(path string) error {
 }
 
 func main() {
+	if s, ok := os.LookupEnv("BENCH_CHUNK"); ok {
+		n, err := strconv.Atoi(s)
+		if err != nil || n < 1 || n > 16777216 {
+			os.Exit(1)
+		}
+		chunkSize = n
+	}
+	if s, ok := os.LookupEnv("BENCH_NEEDLE"); ok {
+		if s == "" {
+			os.Exit(1)
+		}
+		needle = []byte(s)
+	}
 	memMode := false
 	path := ""
 	for _, a := range os.Args[1:] {

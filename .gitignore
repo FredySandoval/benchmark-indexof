@@ -11,14 +11,17 @@ results/mem_results.txt
 results/startup_baseline.json
 
 # Large file
-sample_file/file.bin
+sample_file/*.bin
+sample_file/*.bin.json
+sample_file/tmp*/
 
 # builds
 c/indexof
+c/indexof_naive
 go/indexof
 rust/indexof/target/*
 rust/indexof/src/indexof
 rust/indexof/src/indexof_naive
 
-# deno lockfile (regenerated per-machine, no deno.json to anchor it)
-deno.lock
+
+scripts/__pycache__/

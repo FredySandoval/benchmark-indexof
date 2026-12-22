@@ -8,10 +8,12 @@
 //          (isolates indexOf cost from I/O and process startup).
 
 const fs = require('fs');
+const CHUNK = Number(process.env.BENCH_CHUNK ?? 65536);
+const NEEDLE = Buffer.from(process.env.BENCH_NEEDLE ?? '--boundary--');
+if (!NEEDLE.length || !Number.isInteger(CHUNK) || CHUNK < 1 || CHUNK > 16777216)
+    throw new Error('Invalid benchmark parameters');
 const path = require('path');
 
-const NEEDLE = Buffer.from('--boundary--');
-const CHUNK = 65536;
 const MEM_BYTES = 256 * 1024 * 1024;
 const MEM_RUNS = 10;
 
@@ -24,14 +26,22 @@ function memBench() {
     const size = Math.min(fs.statSync(file).size, MEM_BYTES);
     const data = Buffer.alloc(size);
     const fd = fs.openSync(file, 'r');
-    fs.readSync(fd, data, 0, size, 0);
+    for (let read = 0; read < size;) {
+        const n = fs.readSync(fd, data, read, size - read, read);
+        if (!n) throw new Error('Short read');
+        read += n;
+    }
     fs.closeSync(fd);
 
     let found = -1;
-    const start = process.hrtime.bigint();
-    for (let i = 0; i < MEM_RUNS; i++) found = data.indexOf(NEEDLE);
-    const elapsed = Number(process.hrtime.bigint() - start) / 1e9;
-
+    let elapsed = 0;
+    for (let i = 0; i < MEM_RUNS; i++) {
+        const start = process.hrtime.bigint();
+        found = data.indexOf(NEEDLE);
+        const ns = Number(process.hrtime.bigint() - start);
+        elapsed += ns / 1e9;
+        console.log(`sample_ns=${ns} index=${found}`);
+    }
     const avg = elapsed / MEM_RUNS;
     const gibs = size / avg / 1024 ** 3;
     console.log(`mem-search bytes=${size} runs=${MEM_RUNS} avg_ms=${(avg * 1000).toFixed(2)} throughput_gib_s=${gibs.toFixed(2)} index=${found}`);

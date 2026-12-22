@@ -1,0 +1,134 @@
+{
+  "baseline": {
+    "payload": 1073741824,
+    "chunk": 65536,
+    "pattern": "--boundary--",
+    "content": "random",
+    "position": "end",
+    "seed": 20261216,
+    "bytes": 1073741848,
+    "first": 1073741824,
+    "sha256": "e31e5b308c3df4d72083bace7b72954eae254a808246d02a2a27c9fae3838785"
+  },
+  "size16": {
+    "payload": 16777216,
+    "chunk": 65536,
+    "pattern": "--boundary--",
+    "content": "random",
+    "position": "end",
+    "seed": 20261216,
+    "bytes": 16777240,
+    "first": 16777216,
+    "sha256": "d978dea7fe0f44704d551edcbcc2abd903ed0c65cfcd17d7142636e7059c1de1"
+  },
+  "size256": {
+    "payload": 268435456,
+    "chunk": 65536,
+    "pattern": "--boundary--",
+    "content": "random",
+    "position": "end",
+    "seed": 20261216,
+    "bytes": 268435480,
+    "first": 268435456,
+    "sha256": "8890fd4b643611f78a094ae95b72dc8ac525517514b330c8836ff96f103c704e"
+  },
+  "chunk4k": {
+    "payload": 1073741824,
+    "chunk": 4096,
+    "pattern": "--boundary--",
+    "content": "random",
+    "position": "end",
+    "seed": 20261216,
+    "bytes": 1073741848,
+    "first": 1073741824,
+    "sha256": "e31e5b308c3df4d72083bace7b72954eae254a808246d02a2a27c9fae3838785"
+  },
+  "chunk1m": {
+    "payload": 1073741824,
+    "chunk": 1048576,
+    "pattern": "--boundary--",
+    "content": "random",
+    "position": "end",
+    "seed": 20261216,
+    "bytes": 1073741848,
+    "first": 1073741824,
+    "sha256": "e31e5b308c3df4d72083bace7b72954eae254a808246d02a2a27c9fae3838785"
+  },
+  "pattern4": {
+    "payload": 1073741824,
+    "chunk": 65536,
+    "pattern": "ABCD",
+    "content": "random",
+    "position": "end",
+    "seed": 20261216,
+    "bytes": 1073741840,
+    "first": 1073741824,
+    "sha256": "574417c3282621d8514510f00cc961a3c07b9e4618f8b4d6beddf33389eb2b68"
+  },
+  "pattern64": {
+    "payload": 1073741824,
+    "chunk": 65536,
+    "pattern": "0123456789abcdef0123456789abcdef0123456789abcdef0123456789abcdef",
+    "content": "random",
+    "position": "end",
+    "seed": 20261216,
+    "bytes": 1073741900,
+    "first": 1073741824,
+    "sha256": "71cc142023fa3643202bb42755a14e28a546c24f54a6cd300ff62abd38e02937"
+  },
+  "partial": {
+    "payload": 1073741824,
+    "chunk": 65536,
+    "pattern": "--boundary--",
+    "content": "partial",
+    "position": "end",
+    "seed": 20261216,
+    "bytes": 1073741848,
+    "first": 1073741824,
+    "sha256": "22372ab57642458fd87f3bd3bb3ddd65a900b354f241153de3ebe38a20ccc544"
+  },
+  "start": {
+    "payload": 1073741824,
+    "chunk": 65536,
+    "pattern": "--boundary--",
+    "content": "random",
+    "position": "start",
+    "seed": 20261216,
+    "bytes": 1073741848,
+    "first": 0,
+    "sha256": "6676e6d6e80ba123921c6ac2819f6e0a7f03544c2ff7e0664e653c74c8fa57d4"
+  },
+  "middle": {
+    "payload": 1073741824,
+    "chunk": 65536,
+    "pattern": "--boundary--",
+    "content": "random",
+    "position": "middle",
+    "seed": 20261216,
+    "bytes": 1073741848,
+    "first": 536870912,
+    "sha256": "7c45ada477a070db2f02a8d5abaa9c20745083f4c663516e05c0f49ff0b2566d"
+  },
+  "absent": {
+    "payload": 1073741824,
+    "chunk": 65536,
+    "pattern": "--boundary--",
+    "content": "random",
+    "position": "absent",
+    "seed": 20261216,
+    "bytes": 1073741848,
+    "first": -1,
+    "sha256": "913720f8aea32646eb2c25e3185fb3e3c82fd139747cd991b5c3d347f698e925"
+  },
+  "split": {
+    "payload": 1073741824,
+    "chunk": 65536,
+    "pattern": "--boundary--",
+    "content": "random",
+    "position": "split",
+    "seed": 20261216,
+    "bytes": 1073741848,
+    "first": 536870906,
+    "sha256": "deb455e50ee08522d3b4272b5e921bf711d6ecd691ae450733d4a8dc63be5829"
+  }
+}

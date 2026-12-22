@@ -8,9 +8,6 @@
 use std::fs::File;
 use std::io::{self, Read};
 
-const NEEDLE: &[u8] = b"--boundary--";
-const CHUNK: usize = 65536;
-
 fn find_subsequence(haystack: &[u8], needle: &[u8]) -> Option<usize> {
     haystack
         .windows(needle.len())
@@ -18,25 +15,31 @@ fn find_subsequence(haystack: &[u8], needle: &[u8]) -> Option<usize> {
 }
 
 fn main() -> io::Result<()> {
-    let path = std::env::args()
-        .nth(1)
-        .unwrap_or_else(|| String::from("../../../sample_file/file.bin"));
-    let mut file = File::open(&path)?;
-
-    let overlap = NEEDLE.len() - 1;
-    let mut buf = vec![0u8; overlap + CHUNK];
+    let mut args = std::env::args().skip(1).peekable();
+    let memory = args.next_if(|s| s == "--mem").is_some();
+    let path = args
+        .next()
+        .unwrap_or_else(|| "../../../sample_file/file.bin".into());
+    let mut file = File::open(path)?;
+    let (pattern, chunk) = indexof::workload();
+    let needle = pattern.as_bytes();
+    if memory {
+        return indexof::memory(file, |data| find_subsequence(data, needle));
+    }
+    let overlap = needle.len() - 1;
+    let mut buf = vec![0u8; overlap + chunk];
     let mut tail = 0usize; // carried-over bytes at the start of buf
     let mut offset = 0u64; // global index of buf[0]
     let mut chunks = 0u64;
 
     loop {
-        let n = file.read(&mut buf[tail..tail + CHUNK])?;
+        let n = file.read(&mut buf[tail..tail + chunk])?;
         if n == 0 {
             return Ok(());
         }
         chunks += 1;
         let total = tail + n;
-        if let Some(i) = find_subsequence(&buf[..total], NEEDLE) {
+        if let Some(i) = find_subsequence(&buf[..total], needle) {
             println!("Number of chunks: {}", chunks);
             println!("Found index at: {}", offset + i as u64);
             return Ok(());

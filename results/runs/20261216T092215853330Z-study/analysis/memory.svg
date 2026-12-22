@@ -1,0 +1,45 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 760 374" width="760" height="374" font-family="DejaVu Sans, sans-serif">
+<title>Search speed in memory</title><rect width="100%" height="100%" fill="white"/>
+<text x="4" y="23" text-anchor="start" fill="#172637" font-weight="700" font-size="20">Search speed in memory</text>
+<text x="752" y="23" text-anchor="end" fill="#172637" font-weight="400" font-size="16">Longer is faster</text>
+<text x="4" y="57" text-anchor="start" fill="#172637" font-weight="700" font-size="16">Program</text>
+<text x="541" y="57" text-anchor="end" fill="#172637" font-weight="700" font-size="16">GiB/s</text>
+<text x="752" y="57" text-anchor="end" fill="#172637" font-weight="700" font-size="16">95% interval</text>
+<rect x="0" y="69" width="760" height="36" fill="#f1f4f6"/>
+<rect x="190" y="79" width="242.34654384892173" height="16" fill="#16606c"/>
+<text x="4" y="92" text-anchor="start" fill="#172637" font-weight="400" font-size="16">Rust Finder</text>
+<text x="541" y="92" text-anchor="end" fill="#172637" font-weight="700" font-size="16">30.06</text>
+<text x="752" y="92" text-anchor="end" fill="#172637" font-weight="400" font-size="16">28.78 – 31.50</text>
+<rect x="190" y="115" width="101.76141681477168" height="16" fill="#16606c"/>
+<text x="4" y="128" text-anchor="start" fill="#172637" font-weight="400" font-size="16">C memmem</text>
+<text x="541" y="128" text-anchor="end" fill="#172637" font-weight="700" font-size="16">12.62</text>
+<text x="752" y="128" text-anchor="end" fill="#172637" font-weight="400" font-size="16">12.20 – 13.07</text>
+<rect x="0" y="141" width="760" height="36" fill="#f1f4f6"/>
+<rect x="190" y="151" width="99.98696281618231" height="16" fill="#16606c"/>
+<text x="4" y="164" text-anchor="start" fill="#172637" font-weight="400" font-size="16">Go</text>
+<text x="541" y="164" text-anchor="end" fill="#172637" font-weight="700" font-size="16">12.40</text>
+<text x="752" y="164" text-anchor="end" fill="#172637" font-weight="400" font-size="16">11.94 – 12.88</text>
+<rect x="190" y="187" width="36.535724639558325" height="16" fill="#16606c"/>
+<text x="4" y="200" text-anchor="start" fill="#172637" font-weight="400" font-size="16">Python</text>
+<text x="541" y="200" text-anchor="end" fill="#172637" font-weight="700" font-size="16">4.53</text>
+<text x="752" y="200" text-anchor="end" fill="#172637" font-weight="400" font-size="16">4.35 – 4.73</text>
+<rect x="0" y="213" width="760" height="36" fill="#f1f4f6"/>
+<rect x="190" y="223" width="32.92728833034902" height="16" fill="#16606c"/>
+<text x="4" y="236" text-anchor="start" fill="#172637" font-weight="400" font-size="16">Node Buffer</text>
+<text x="541" y="236" text-anchor="end" fill="#172637" font-weight="700" font-size="16">4.08</text>
+<text x="752" y="236" text-anchor="end" fill="#172637" font-weight="400" font-size="16">3.92 – 4.26</text>
+<rect x="190" y="259" width="6.348742590655174" height="16" fill="#16606c"/>
+<text x="4" y="272" text-anchor="start" fill="#172637" font-weight="400" font-size="16">Deno</text>
+<text x="541" y="272" text-anchor="end" fill="#172637" font-weight="700" font-size="16">0.79</text>
+<text x="752" y="272" text-anchor="end" fill="#172637" font-weight="400" font-size="16">0.78 – 0.80</text>
+<rect x="0" y="285" width="760" height="36" fill="#f1f4f6"/>
+<rect x="190" y="295" width="3.1993225002136754" height="16" fill="#16606c"/>
+<text x="4" y="308" text-anchor="start" fill="#172637" font-weight="400" font-size="16">Rust simple scan</text>
+<text x="541" y="308" text-anchor="end" fill="#172637" font-weight="700" font-size="16">0.40</text>
+<text x="752" y="308" text-anchor="end" fill="#172637" font-weight="400" font-size="16">0.39 – 0.40</text>
+<rect x="190" y="331" width="2.745125947171096" height="16" fill="#16606c"/>
+<text x="4" y="344" text-anchor="start" fill="#172637" font-weight="400" font-size="16">C simple scan</text>
+<text x="541" y="344" text-anchor="end" fill="#172637" font-weight="700" font-size="16">0.34</text>
+<text x="752" y="344" text-anchor="end" fill="#172637" font-weight="400" font-size="16">0.33 – 0.35</text>
+<path d="M190 69 V357 M0 68 H760 M0 358 H760" stroke="#768895"/>
+</svg>

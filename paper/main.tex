@@ -1,0 +1,197 @@
+\documentclass[11pt,a4paper]{article}
+\usepackage[margin=25mm]{geometry}
+\usepackage[T1]{fontenc}
+\usepackage{lmodern,microtype,graphicx,booktabs,xcolor}
+\usepackage[hidelinks]{hyperref}
+\hypersetup{pdftitle={How search routines change rankings in streaming benchmarks},pdfauthor={Fredy Sandoval}}
+\pagestyle{plain}
+\setlength{\parindent}{0pt}\setlength{\parskip}{6pt}
+\raggedbottom
+\emergencystretch=2em
+\linespread{1.07}\selectfont
+\newcommand{\heading}[1]{\par\smallskip{\Large\bfseries #1\par}\nobreak}
+\newcommand{\sub}[1]{\par{\large\bfseries #1\par}\nobreak}
+\newcommand{\fig}[3]{\par\includegraphics[width=\linewidth]{#1.pdf}\par\nobreak{\small\textbf{Figure #2.} #3\par}}
+\newcommand{\firstfig}{Average time from launch to exit, including file reads. Shorter bars mean less time. Each program ran ten times.}
+\newcommand{\secondfig}{Time for the simple Rust scan divided by time for Finder. The highlighted row is the only case where the interval includes equal times.}
+\newcommand{\thirdfig}{Data searched per second when the pattern was absent. We started each program six times. Each time, it searched the same 256 MiB ten times.}
+\newcommand{\fourthfig}{Time for each program in rounds 1 to 10. Each panel has its own time scale. Use Figure 5 to compare the size of the swings.}
+\newcommand{\fifthfig}{Each cell shows how far a round was above or below that program's average time. A negative value means the program took less time.}
+\begin{document}
+\begin{center}
+{\LARGE\bfseries How search routines change rankings\\[3pt] in streaming benchmarks\par}
+\medskip
+{\large Fredy Sandoval\par}
+{\small This preprint has not undergone peer review.\par}
+\end{center}
+\begin{abstract}
+\setlength{\parskip}{5pt}\setlength{\parindent}{0pt}
+\input{abstract.tex}
+\end{abstract}
+{\small\textbf{Keywords}\quad byte search, streaming, benchmarks, software performance, reproducibility\par}
+
+\heading{1\quad Introduction}
+Imagine you maintain a program that searches uploaded files for a marker. Your Rust code takes almost three seconds to find it. A colleague's Node.js program takes just 683 milliseconds. Would switching to Node.js make the search faster?
+
+We saw those times in our own tests. Then we changed the search routine inside the Rust program. The same job took 70 milliseconds. The choice of which Rust program to test changed the answer.
+
+The program reads a file one piece at a time. We call each piece a \emph{chunk}. A marker can begin at the end of one chunk and finish at the start of the next. A reader that searches each chunk separately can miss it. We required every program to handle that case and report the position of the first match.
+
+\sub{What we wanted to learn}
+We asked four questions. How much does the search routine affect Rust's time and rank? Does a similar change help in C? What happens when we change the input or the size of each read? Finally, do the programs finish in the same order when the data are already in memory?
+
+\newpage
+\heading{2\quad Related work}
+Faro and Lecroq compared search methods using patterns of different lengths and sets of characters~\cite{faro}. That work prompted us to vary both the pattern and the file contents. We also varied where the first match occurs. A program can stop as soon as it finds the marker, so two files of equal size can require very different amounts of work.
+
+Porat and Porat studied how much memory a program needs to find patterns as data arrive~\cite{porat}. Here we let the programs read whole chunks and measured how long they took to finish.
+
+Nanz and Furia compared solutions to the same tasks across programming languages~\cite{nanz}. We held the task and six programs fixed, then changed which Rust program we compared with them. Earlier research shows how small details of a test setup can affect results~\cite{bias} and why repeating a search inside one program differs from starting that program again~\cite{kalibera}. We took both points into account in the test design.
+
+\heading{3\quad Materials and methods}
+\sub{Two ways to search}
+The simple Rust scan starts at the first byte and checks whether the next bytes match the pattern. If they do not, it moves forward one byte and tries again. The second version prepares a searcher called \texttt{Finder} once, then uses it for every chunk. Both versions read and keep bytes in the same way. In C, we compared a similar loop using \texttt{memcmp} with the library function \texttt{memmem}.
+
+We ranked each Rust version separately against six programs. Three use C \texttt{memmem}, Go \texttt{bytes.Index} and Python \texttt{bytes.find}. The others use Node \texttt{Buffer.indexOf}, Node \texttt{streamsearch} and Deno \texttt{indexOfNeedle}. The simple C scan gives us a second test within one language. Figure 1 shows all nine programs together.
+
+\sub{How the readers handle a split match}
+For a 12-byte pattern, as many as 11 bytes of a match may be in the previous chunk. C, Go, Deno and Rust copy the last 11 bytes into the front of a reusable buffer. Python and Node Buffer join those bytes to the next chunk. Node streamsearch keeps track of possible matches internally.
+
+\sub{Test files}
+Our main test, called the baseline, reads 64 KiB at a time. We placed the 12-byte marker \texttt{-{}-boundary-{}-} after 1 GiB of random bytes. We generated the data in 1 MiB blocks using Python and seed 20261216 so others can recreate the file. A separate search checked the first match. We saved a SHA-256 checksum for each file so we could check that later runs used the same bytes. We also tested empty and short files, repeated matches and every way the marker could split across two reads.
+
+\newpage
+\heading{3.1\quad How we measured time}
+We changed one setting at a time in eleven more tests. Figure 2 lists the changes. For example, the repetitive file contains the first eleven bytes of the marker followed by a wrong final byte, over and over. In the split test, six bytes of the marker fall on each side of a read boundary halfway through the file.
+
+We ran all tests on one AMD Ryzen 9 5950X computer with about 15.5 GiB of usable memory. It ran CachyOS Linux 7.3.6-3-cachyos with automatic clock speed adjustment and boost enabled. We used GCC 16.2.1 with \texttt{-O2}, glibc 2.44, Rust 1.97.1 in release mode with link-time optimization, \texttt{memchr} 2.8.2, Go 1.27.4, Python 3.14.10, Node 26.5.0 and Deno 2.9.8.
+
+\sub{One round at a time}
+In each round, we ran every program once, one after another. We shuffled their order each round using seed 3102026. Before each round, we read the file so the operating system could keep it in memory. We timed each program from launch to exit, then checked its result. Three trial rounds helped us decide how often to repeat each test.
+
+{\small\textbf{Table 1.} Number of rounds and timed program runs.\par}
+\begin{center}\small
+\begin{tabular*}{\linewidth}{@{\extracolsep{\fill}}lrrrr@{}}
+\toprule
+Test & Warmups & Timed rounds & Programs & Runs\\
+\midrule
+Baseline & 1 & 10 & 9 & 90\\
+Eleven variations & 1 & 5 & 9 & 495\\
+Same file, streaming & 1 & 6 & 9 & 54\\
+Same file, in memory & 1 & 6 & 8 & 48\\
+Startup only & 3 & 20 & 3 & 60\\
+\bottomrule
+\end{tabular*}
+\end{center}
+{\footnotesize Round counts are per test. The 747 timed runs exclude warmups, trial rounds and the later repeat. We kept every valid run. We measured startup separately and left it in the full program times.\par}
+
+\sub{How to read the numbers}
+We divide the average time for the simple scan by the average time for the library search. A speedup of $2\times$ means the library search took half as long.
+
+To see how much the result depends on the rounds we observed, we drew 50,000 new sets of rounds from the original ones, allowing repeats (seed 42026). We kept each round's programs together and recalculated the result each time. The middle 95\% of those estimates form a bootstrap confidence interval. If a speedup interval includes $1\times$, we treat the winner as uncertain. These intervals describe variation within a session.
+\newpage
+\heading{4\quad Results}
+\sub{4.1\quad Changing the search routine}
+The simple Rust scan took 2,952.78 ms on average. Finder took 70.03 ms. That gave a $42.16\times$ speedup (95\% interval 41.50--42.89). The simple scan finished behind all six comparison programs. Finder finished ahead of all six.
+
+In C, the time fell from 3,090.52 ms to 133.52 ms. The library search was $23.15\times$ as fast as the simple scan (22.45--23.91).
+
+\fig{streaming}{1}{\firstfig}
+
+{\small\textbf{Table 2.} How long each Rust version took compared with the same six programs.\par}
+\begin{center}\small
+\begin{tabular*}{\linewidth}{@{\extracolsep{\fill}}lrr@{}}
+\toprule
+Program & Simple Rust scan & Rust Finder\\
+\midrule
+\input{ratios.tex}
+\end{tabular*}
+\end{center}
+{\footnotesize Each entry divides Rust's average time by the other program's average time. Brackets show 95\% intervals. For example, a value of 0.5 means Rust took half as long.\par}
+
+\sub{Did one unusual run decide the result?}
+We left out one round at a time and calculated the speedup again. Rust's speedup stayed between 41.92 and 42.31, and C's stayed between 22.93 and 23.35. Using the middle time (the median) instead of the average gave similar results, 42.34 for Rust and 23.03 for C.
+
+\newpage
+\heading{4.2\quad When does the choice matter most?}
+Finder had the shortest average time in eleven of the twelve tests. The size of its lead changed. When we increased each read from 64 KiB to 1 MiB, the Rust speedup fell from $42.16\times$ to $9.93\times$. On the file full of near matches, it fell to $14.00\times$. The speedup was similar whether the marker began at the midpoint ($43.33\times$) or crossed the read boundary there ($43.71\times$).
+
+\fig{speedup}{2}{\secondfig}
+
+\sub{When the first byte starts a match}
+Both Rust programs finished in under 0.8 ms on average. The speedup was $1.03\times$ (0.90--1.17). In C, the simple scan looked faster based on the averages, with a ratio of 0.82 (0.58--1.06). One slow library run of 1.390 ms affected that result. Using medians instead gave a ratio of 1.04. We could not pick a clear winner in either language.
+
+\sub{Other programs also changed places}
+Go took 1.17 times as long as Python in the baseline test (1.10--1.24). With 1 MiB reads it took 0.71 times as long (0.65--0.78). The two Node programs also switched places. Dividing Buffer's time by streamsearch's time gave 0.93 (0.91--0.96) for the baseline and 1.23 (1.15--1.33) for the 64-byte pattern.
+
+\newpage
+\heading{4.3\quad What if the data are already in memory?}
+We copied the first 256 MiB of the baseline file and checked that the marker was missing. That way, each program had to search the entire file. We compared two ways of timing the same job. First we timed the whole program. Then we timed only the search. Eight programs supported both tests. We tested Node streamsearch only in streaming mode.
+
+Each program loaded the data before starting the memory test. It timed ten searches and reported each result. We averaged those ten times to get one value per run, then divided the file size by the average search time across runs. Finder was ready before its timer started. We also checked the compiled C program to make sure it repeated the search each time.
+
+\fig{memory}{3}{\thirdfig}
+
+Finder finished first in both tests. The Rust speedup rose from $41.93\times$ for the whole program to $75.75\times$ for the search alone. The C speedup rose from $22.80\times$ to $37.07\times$. In memory, C \texttt{memmem} and Go were too close to call.
+
+Go and Python appeared to switch places. For the whole program, Go took 1.043 times as long as Python (0.992--1.105), too close to establish a winner. For the search alone, Go took 0.365 times as long (0.357--0.378).
+
+\heading{5\quad Discussion}
+For a team working on a slow file reader, the first change worth testing may be small. Keep the code that reads the file, replace the search routine and check that it still finds markers split across reads. Then try files that match early, late and never. How often each case happens in real use will help determine how much time the change saves.
+
+The gap between the two tests cannot tell us how much time disk access took. The whole program also starts a runtime, reads and copies bytes, and reports a result. To find out how much each step costs, we would need to time those steps separately.
+
+\newpage
+\heading{5.1\quad How steady were the times?}
+We ran each program once per round and shuffled the order. The dots show all ten timed rounds of the main test. The orange line starts at round three. Each point on that line averages the current round and the previous two.
+
+\fig{rounds}{4}{\fourthfig}
+
+\fig{deviations}{5}{\fifthfig}
+
+Go took longer than its average in the first three rounds. In round nine it took 15.6\% less time than average. Finder stayed within 3.5\% of its own average in every round. Ten rounds show how much times varied during this test. They cannot explain why the speedup changed when we repeated it.
+
+\newpage
+\heading{5.2\quad What repeated, and what might change}
+
+\input{repeat.tex}
+
+\sub{Times changed during the tests}
+We compared the first five baseline rounds with the last five. Average times fell by 1.3\% for Finder, 1.6\% for the simple Rust scan and 13.0\% for Go. We shuffled the programs in each round, but ran the tests in a fixed order. Changes in processor speed, temperature or other activity on the computer could affect nearby rounds together.
+
+Our confidence intervals assume that rounds are independent. We had only five rounds for each variation, so a single slow run can make a difference. We calculated each interval separately. With many comparisons, some differences may appear by chance. We treat the extra tests as clues for further work.
+
+\sub{Where the findings apply}
+We used one computer, files generated for the study and data that the operating system had recently read. We tried only one pattern of each length, so changing length also changed the pattern's contents. A server handling many uploads at once may behave differently. Neither a network connection nor a full application was part of this test.
+
+An earlier version of this benchmark built the pattern into the Rust program. This version accepts it when the program starts. The way we timed programs also changed. We cannot tell which change mattered most, so we kept the earlier results separate. We also left out an old C result because the compiler could skip repeated searches.
+
+\heading{6\quad Conclusion}
+Changing one search routine moved Rust from last to first against the same six programs. That ranking held when we rebuilt the programs, even though the size of the speedup changed. When the marker appeared immediately, we could not establish a clear performance advantage for either search routine. A useful comparison should say which routine ran, where the match occurred and what the timer included.
+
+\sub{Data and code}
+The source code, benchmark scripts, raw measurements, file checksums and build settings are publicly available at \url{https://github.com/FredySandoval/benchmark-indexof}. The reproduction guide in \texttt{paper/README.md} links each table and figure to its data and code. The results reported in this paper correspond to release \texttt{v1.0.0}.
+
+\sub{Acknowledgements}
+OpenAI Codex helped write and run the benchmark code, check the results, prepare the figures and draft the paper.
+
+\newpage
+\begin{thebibliography}{9}
+\bibitem{faro} Faro S, Lecroq T. The exact online string matching problem: a review of the most recent results. \emph{ACM Computing Surveys}. 2013;45(2):13. \href{https://doi.org/10.1145/2431211.2431212}{doi:10.1145/2431211.2431212}.
+\bibitem{porat} Porat B, Porat E. Exact and approximate pattern matching in the streaming model. In: \emph{50th Annual IEEE Symposium on Foundations of Computer Science}. 2009. \href{https://doi.org/10.1109/FOCS.2009.11}{doi:10.1109/FOCS.2009.11}.
+\bibitem{nanz} Nanz S, Furia CA. A comparative study of programming languages in Rosetta Code. In: \emph{37th IEEE/ACM International Conference on Software Engineering}. 2015. \href{https://arxiv.org/abs/1409.0252}{Author manuscript, arXiv:1409.0252}.
+\bibitem{bias} Mytkowicz T, Diwan A, Hauswirth M, Sweeney PF. Producing wrong data without doing anything obviously wrong! In: \emph{ASPLOS XIV}. 2009:265--276. \href{https://doi.org/10.1145/1508244.1508275}{doi:10.1145/1508244.1508275}.
+\bibitem{kalibera} Kalibera T, Jones R. Rigorous benchmarking in reasonable time. In: \emph{International Symposium on Memory Management}. 2013:63--74. \href{https://doi.org/10.1145/2464157.2464160}{doi:10.1145/2464157.2464160}.
+\end{thebibliography}
+
+\heading{Figure legends}
+\textbf{Figure 1.} \firstfig
+
+\textbf{Figure 2.} \secondfig
+
+\textbf{Figure 3.} \thirdfig
+
+\textbf{Figure 4.} \fourthfig
+
+\textbf{Figure 5.} \fifthfig
+\end{document}

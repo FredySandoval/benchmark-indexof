@@ -1,0 +1,5 @@
+Which program finds a short pattern in a large file fastest? In our first test, a Rust program finished last among seven programs. We kept the file reader and changed only how Rust searched each piece of the file. It then finished first.
+
+On a 1 GiB file, the average time fell from 2,953 to 70 milliseconds. That made the new search $42.16\times$ as fast. When we rebuilt the programs and repeated the test on the same computer, Rust again moved from last to first, this time with a $29.04\times$ speedup. A similar change in C gave a $23.15\times$ speedup in the first test.
+
+The result depended on where the pattern appeared. When it started at the first byte, neither search method had a clear advantage in Rust or C. Before using a benchmark to decide whether to switch languages, it helps to try another search routine in the same program and test where matches usually occur.

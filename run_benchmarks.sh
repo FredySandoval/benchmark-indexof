@@ -1,4 +1,11 @@
 #!/bin/bash
+set -e
+if [[ ${1:-} == --study ]]; then
+    shift
+    exec python3 -B "$(dirname "$0")/scripts/measure.py" "$@"
+fi
+cd "$(dirname "$0")"
+python3 -B scripts/workloads.py --verify sample_file/file.bin
 
 ALL=(
     "./nodejs/benchmark_node.sh"

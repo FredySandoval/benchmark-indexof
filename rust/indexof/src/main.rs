@@ -14,48 +14,24 @@
 use memchr::memmem::Finder;
 use std::fs::File;
 use std::io::{self, Read};
-use std::time::Instant;
-
-const NEEDLE: &[u8] = b"--boundary--";
-const CHUNK: usize = 65536;
-const MEM_BYTES: u64 = 256 * 1024 * 1024;
-const MEM_RUNS: u32 = 10;
-
-fn mem_bench(mut file: File) -> io::Result<()> {
-    let size = file.metadata()?.len().min(MEM_BYTES) as usize;
-    let mut data = vec![0u8; size];
-    file.read_exact(&mut data)?;
-
-    let finder = Finder::new(NEEDLE);
-    let mut found: i64 = -1;
-    let start = Instant::now();
-    for _ in 0..MEM_RUNS {
-        found = finder.find(&data).map_or(-1, |i| i as i64);
-    }
-    let avg = start.elapsed().as_secs_f64() / MEM_RUNS as f64;
-
-    let gibs = size as f64 / avg / (1u64 << 30) as f64;
-    println!(
-        "mem-search bytes={} runs={} avg_ms={:.2} throughput_gib_s={:.2} index={}",
-        size,
-        MEM_RUNS,
-        avg * 1000.0,
-        gibs,
-        found
-    );
-    Ok(())
+fn mem_bench(file: File) -> io::Result<()> {
+    let (pattern, _) = indexof::workload();
+    let finder = Finder::new(pattern.as_bytes());
+    indexof::memory(file, |data| finder.find(data))
 }
 
 fn stream_bench(mut file: File) -> io::Result<()> {
-    let finder = Finder::new(NEEDLE);
-    let overlap = NEEDLE.len() - 1;
-    let mut buf = vec![0u8; overlap + CHUNK];
+    let (pattern, chunk) = indexof::workload();
+    let needle = pattern.as_bytes();
+    let finder = Finder::new(needle);
+    let overlap = needle.len() - 1;
+    let mut buf = vec![0u8; overlap + chunk];
     let mut tail = 0usize; // carried-over bytes at the start of buf
     let mut offset = 0u64; // global index of buf[0]
     let mut chunks = 0u64;
 
     loop {
-        let n = file.read(&mut buf[tail..tail + CHUNK])?;
+        let n = file.read(&mut buf[tail..tail + chunk])?;
         if n == 0 {
             return Ok(());
         }
